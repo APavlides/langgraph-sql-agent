@@ -1,0 +1,11 @@
+order_id,user_id,product_id,amount,status,order_date
+1001,1,P001,120.50,completed,2023-06-01
+1002,2,P002,45.00,completed,2023-06-02
+1003,1,P003,300.00,pending,2023-06-03
+1004,3,P001,120.50,completed,2023-06-04
+1005,4,P002,45.00,refunded,2023-06-05
+1006,5,P004,550.00,completed,2023-06-06
+1007,2,P001,120.50,completed,2023-06-07
+1008,3,P003,300.00,cancelled,2023-06-08
+1009,1,P002,45.00,completed,2023-06-09
+1010,4,P004,550.00,completed,2023-06-10

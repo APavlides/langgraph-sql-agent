@@ -1,0 +1,27 @@
+# Docker Compose for LangGraph Helper Agent
+# 
+# Usage:
+#   docker compose run --rm agent-offline     # Run in offline mode (Interactive)
+#   docker compose run --rm agent-online      # Run in online mode (Interactive)
+#   docker compose run --rm setup             # Initial setup (download docs, build vectorstore)
+
+
+services:
+  # === Agent ===
+  agent:
+    build:
+      context: .
+      target: runtime
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    volumes:
+      - ./data:/app/data:ro
+    env_file:
+      - .env
+    environment:
+      - GOOGLE_API_KEY=${GOOGLE_API_KEY}
+      - OLLAMA_BASE_URL=http://host.docker.internal:11434
+    stdin_open: true
+    tty: true
+    command: ["Interactive Mode"]
+
